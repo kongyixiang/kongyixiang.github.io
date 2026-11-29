@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面走丢了 · 一想集</title>
+  <meta name="description" content="你要找的页面不存在，或许它还没有被写出来。">
+  <meta name="theme-color" content="#f6f2ea">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("notes-theme");
+        if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="一想集 首页">
+        <span class="brand-mark"><span class="brand-dot"></span>一想集</span>
+        <small>Kong's Notes</small>
+      </a>
+      <nav class="site-nav" data-nav aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="archive.html">归档</a>
+        <a class="nav-link" href="about.html">关于</a>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.3 14.2A8.5 8.5 0 1 1 9.8 3.7a7 7 0 0 0 10.5 10.5Z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="wrap">
+      <div class="notfound">
+        <span class="code" aria-hidden="true">404</span>
+        <h1>这一页还没被写出来</h1>
+        <p>你要找的地址不存在，或者它已经被时间收走了。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html">回到首页</a>
+          <a class="btn btn-ghost" href="archive.html">看看归档</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">一想集 <span>·</span> Kong's Notes</p>
+      <p class="footer-meta">© <span data-year>2026</span> · 用文字对抗遗忘</p>
+      <div class="footer-links">
+        <a href="archive.html">归档</a>
+        <a href="about.html">关于</a>
+        <a href="https://github.com/kongyixaing/kongyixiang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

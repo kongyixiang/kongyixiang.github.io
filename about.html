@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于 · 一想集</title>
+  <meta name="description" content="关于 Kong 与一想集：一名在代码与文字之间来回走动的普通人。">
+  <meta name="theme-color" content="#f6f2ea">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("notes-theme");
+        if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="一想集 首页">
+        <span class="brand-mark"><span class="brand-dot"></span>一想集</span>
+        <small>Kong's Notes</small>
+      </a>
+      <nav class="site-nav" data-nav aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="archive.html">归档</a>
+        <a class="nav-link is-active" href="about.html" aria-current="page">关于</a>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.3 14.2A8.5 8.5 0 1 1 9.8 3.7a7 7 0 0 0 10.5 10.5Z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <div class="wrap">
+      <header class="page-hero reveal">
+        <p class="eyebrow">About · 关于</p>
+        <h1>你好，我是 Kong</h1>
+        <p class="lede">
+          一名在代码与文字之间来回走动的普通人。白天写页面，晚上写句子，
+          偶尔在周末带着相机出门，试图把城市看得更仔细一点。
+        </p>
+      </header>
+
+      <div class="about-layout">
+        <div class="prose reveal">
+          <h2>关于我</h2>
+          <p>
+            我开始写代码是在大学，动机很朴素：想给自己做一个网站。后来网站没做成，
+            却误打误撞进入了这个行业。几年下来，做过前端，写过一点后端，
+            参与过几个从零到一的项目，也维护过一些已经没人敢动的旧系统。
+          </p>
+          <p>
+            我对技术的兴趣偏向「基础设施」那一侧：那些不显眼、但决定系统能否长期运转的部分。
+            设计系统、构建流程、代码规范、文档——它们不像新功能那样有成就感，
+            却能实实在在减少每天的摩擦。
+          </p>
+          <p>
+            工作之外，我读书比较杂：经济、社会、设计、传记都看。阅读对我的意义，
+            与其说是获取知识，不如说是练习换一种视角看世界。
+          </p>
+
+          <h2>关于这个站点</h2>
+          <p>
+            一想集（Kong's Notes）创建于 2026 年秋。名字取自「想到一点，就记一点」，
+            提醒自己不必等到想法完整才动笔。
+          </p>
+          <p>
+            站点完全静态：几个手写的 HTML 文件、一份 CSS、一段原生 JavaScript。
+            没有框架，没有构建步骤，没有统计分析，也没有评论区。
+            我希望它足够简单，简单到十年后仍然可以被任何人打开。
+          </p>
+
+          <h2>写作原则</h2>
+          <p>
+            只写自己真正想过的事。不确定的地方留白，不懂的问题承认不懂；
+            尽量给出论证而不是结论，尽量描述过程而不是展示姿态。
+          </p>
+          <p>
+            更新频率随缘。有话说就写，没话说就读书。如果你在某一篇里读到了有用的东西，
+            那已经超出我的预期。
+          </p>
+
+          <h2>联系</h2>
+          <p>
+            欢迎交流技术、书籍或任何值得慢慢聊的话题。
+            你可以在 <a href="https://github.com/kongyixaing" target="_blank" rel="noopener noreferrer">GitHub</a>
+            上找到我，也欢迎给这个
+            <a href="https://github.com/kongyixaing/kongyixiang.github.io" target="_blank" rel="noopener noreferrer">博客仓库</a>
+            提 issue。
+          </p>
+        </div>
+
+        <aside class="profile-card reveal">
+          <div class="avatar" aria-hidden="true">K</div>
+          <h2>Kong</h2>
+          <p class="role">前端工程师 / 业余写作者</p>
+          <dl>
+            <div>
+              <dt>现在</dt>
+              <dd>写代码，维护这个小小的文字站点</dd>
+            </div>
+            <div>
+              <dt>正在读</dt>
+              <dd>《置身事内》</dd>
+            </div>
+            <div>
+              <dt>常用工具</dt>
+              <dd>VS Code、Figma、一台旧胶片机</dd>
+            </div>
+            <div>
+              <dt>偏好</dt>
+              <dd>纯文本、慢思考、长文章</dd>
+            </div>
+            <div>
+              <dt>坐标</dt>
+              <dd>UTC+8</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="signoff reveal">
+        <div class="seal" aria-hidden="true">谢</div>
+        <p>谢谢你读到这里。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">一想集 <span>·</span> Kong's Notes</p>
+      <p class="footer-meta">© <span data-year>2026</span> · 用文字对抗遗忘</p>
+      <div class="footer-links">
+        <a href="archive.html">归档</a>
+        <a href="about.html">关于</a>
+        <a href="https://github.com/kongyixaing/kongyixiang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6"></path>
+    </svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

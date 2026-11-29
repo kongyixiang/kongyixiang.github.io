@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用 CSS 变量打理一套克制的设计系统 · 一想集</title>
+  <meta name="description" content="页面越多，颜色和间距越容易失控。这篇笔记记录如何用一组 CSS 变量，把整站收敛到十来个决策上。">
+  <meta name="theme-color" content="#f6f2ea">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("notes-theme");
+        if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress-bar" data-progress aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="一想集 首页">
+        <span class="brand-mark"><span class="brand-dot"></span>一想集</span>
+        <small>Kong's Notes</small>
+      </a>
+      <nav class="site-nav" data-nav aria-label="主导航">
+        <a class="nav-link" href="../index.html">首页</a>
+        <a class="nav-link" href="../archive.html">归档</a>
+        <a class="nav-link" href="../about.html">关于</a>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.3 14.2A8.5 8.5 0 1 1 9.8 3.7a7 7 0 0 0 10.5 10.5Z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <div class="wrap">
+      <header class="article-header">
+        <a class="section-link" href="../index.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6"></path>
+          </svg>
+          返回首页
+        </a>
+        <h1 class="article-title">用 CSS 变量打理一套克制的设计系统</h1>
+        <p class="article-lede">
+          当页面从三张变成三十张，最先失控的不是布局，而是颜色和间距。
+          这篇笔记记录我如何用一组变量，把整站收敛到十来个决策上。
+        </p>
+        <div class="article-meta">
+          <span>2026 年 11 月 12 日</span>
+          <span class="sep"></span>
+          <span>约 8 分钟</span>
+          <span class="sep"></span>
+          <span class="tag">前端</span>
+          <span class="tag">设计</span>
+        </div>
+      </header>
+
+      <div class="article-layout">
+        <article class="article-body">
+          <p>
+            这个博客的第一版只有一张首页，配色随手挑了三种灰、一种赭红，看起来还算顺眼。
+            等我把文章页、归档页、关于页补上，问题就来了：同一个「次要文字」的颜色，
+            在不同页面里出现了六种近似值；段落间距一会儿 18px，一会儿 22px；
+            深色模式下，有几处边框几乎消失在背景里。
+          </p>
+          <p>
+            这不是审美问题，而是决策问题。每写一次 <code>color: #7b7266</code>，
+            我就重新做了一次「这个灰要有多深」的决定。决策做得越多，一致性就越差。
+            CSS 变量真正解决的，是把这些重复决策一次性收敛。
+          </p>
+
+          <h2><span class="h-mark">01</span>先定义「语义」，再定义颜色</h2>
+          <p>
+            很多教程会建议先定义色板：<code>--gray-100</code> 到 <code>--gray-900</code>，
+            再定义间距、字号。这当然没错，但我更推荐先写语义层。
+            因为设计师改颜色时，说的往往不是「把这个灰调深一点」，而是「正文要更清楚」「分隔线太抢眼」。
+          </p>
+          <p>
+            所以我的变量分成两层：底层是原始值，上层是角色。组件只允许使用角色变量，
+            这样将来换肤、调对比度，只需要改角色到原始值的映射。
+          </p>
+
+<pre><code>:root {
+  /* 原始值：只在这里出现具体颜色 */
+  --paper-50: #fffdf8;
+  --paper-100: #f6f2ea;
+  --ink-900: #211d18;
+  --ink-600: #4a4238;
+  --ink-400: #7b7266;
+  --clay-500: #b0472f;
+
+  /* 角色：组件只消费这一层 */
+  --bg: var(--paper-100);
+  --surface: var(--paper-50);
+  --ink: var(--ink-900);
+  --ink-soft: var(--ink-600);
+  --muted: var(--ink-400);
+  --accent: var(--clay-500);
+  --line: #e2dacb;
+}</code></pre>
+
+          <p>
+            这套结构还有一个副作用：它会逼你说清楚每个颜色的用途。
+            当一个页面需要第五种灰时，你不得不停下来问——它到底是正文、说明，还是禁用态？
+            多数时候，答案是「现有的某一种就够了」。
+          </p>
+
+          <h2><span class="h-mark">02</span>深色模式是设计系统的体检</h2>
+          <p>
+            把浅色界面的颜色直接反相，几乎必然失败。纯白变纯黑会显得生硬，
+            饱和的强调色在暗背景上会刺眼，阴影则完全失去意义。
+            深色模式迫使我承认：颜色不是绝对数值，而是对比关系。
+          </p>
+          <p>
+            我的做法是准备两套角色映射同一批原始值，并对暗色单独微调：
+          </p>
+
+<pre><code>[data-theme="dark"] {
+  --bg: #141210;
+  --surface: #1e1a16;
+  --ink: #ece4d6;
+  --ink-soft: #cfc5b6;
+  --muted: #9a9082;
+  --accent: #e08062;   /* 提高明度，降低饱和度 */
+  --line: #2e2822;     /* 用暖灰代替纯黑边框 */
+}</code></pre>
+
+          <p>
+            注意强调色从朱砂红换成了偏橙的浅色。同一个色相在暗色背景上需要更高的明度，
+            否则会显得脏。这类调整无法自动化，只能靠眼睛一遍遍看。但因为有变量层，
+            每次调整只改一处，所有页面同时生效——这就是集中决策的回报。
+          </p>
+
+          <h2><span class="h-mark">03</span>间距与字号：少即是多</h2>
+          <p>
+            间距比颜色更容易失控。我的经验是只保留一组四的倍数：
+            <code>4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96</code>。
+            需要 20px 时，先问自己该用 16 还是 24；通常会有一个明显更合适。
+            这条规则听起来束缚创作，实际上减少了大量犹豫。
+          </p>
+          <p>
+            字号同理。正文 16px、辅助 13px、小标题 20px、大标题用 <code>clamp()</code> 随视口缩放。
+            我删掉了原先七八个介于 14 到 18 之间的字号，页面立刻安静了很多。
+          </p>
+
+          <h2><span class="h-mark">04</span>别让变量成为新的混乱</h2>
+          <p>
+            变量本身不会带来秩序，命名和使用纪律才会。几条我踩过坑之后的体会：
+          </p>
+          <ul>
+            <li><strong>禁止在组件里写死颜色。</strong>哪怕只是一次性的 hover，也先加角色变量。否则半年后你会在二十个文件里搜索 <code>#b0472f</code>。</li>
+            <li><strong>不要给每个组件建私有变量。</strong><code>--card-title-color</code> 这种命名会让变量层迅速膨胀，除非它真的需要独立换肤。</li>
+            <li><strong>变量值也要有注释。</strong>半年后的你不会记得 <code>--accent</code> 为什么是橙红而不是正红。</li>
+            <li><strong>接受少量例外。</strong>插图、代码高亮主题可以保留自己的色板，不必强行纳入系统。</li>
+          </ul>
+
+          <blockquote>
+            <p>设计系统不是让所有页面长得一样，而是让每一个新的页面，都不需要重新发明一遍基础决策。</p>
+          </blockquote>
+
+          <h2><span class="h-mark">05</span>结语</h2>
+          <p>
+            这套系统目前只有三十来个变量，一份样式文件不到一千行。它谈不上专业，
+            但足够让这个博客在浅色与深色之间平稳切换，也让我在新增页面时几乎不用思考配色。
+          </p>
+          <p>
+            工具的价值往往在于它替你省下的注意力。把重复决策交给变量，
+            剩下的时间，就可以用来想真正重要的事——比如这篇文章到底想说什么。
+          </p>
+
+          <div class="article-foot">
+            <span class="end-mark">全文完</span>
+            <a class="section-link" href="../archive.html">去归档看看 →</a>
+          </div>
+
+          <nav class="post-nav" aria-label="文章导航">
+            <a href="why-i-blog.html">
+              <span class="dir">上一篇</span>
+              <span class="t">为什么我重新开始写博客</span>
+            </a>
+            <a class="next" href="reading-notes-government.html">
+              <span class="dir">下一篇</span>
+              <span class="t">重读《置身事内》：理解比评判更难</span>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="article-toc" data-toc aria-label="文章目录">
+          <p class="toc-label">目录</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">一想集 <span>·</span> Kong's Notes</p>
+      <p class="footer-meta">© <span data-year>2026</span> · 用文字对抗遗忘</p>
+      <div class="footer-links">
+        <a href="../archive.html">归档</a>
+        <a href="../about.html">关于</a>
+        <a href="https://github.com/kongyixaing/kongyixiang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6"></path>
+    </svg>
+  </button>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

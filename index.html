@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一想集 · 写代码，也写生活</title>
+  <meta name="description" content="一想集是 Kong 的个人博客，记录技术笔记、读书札记与生活随笔。写代码，也写生活。">
+  <meta name="theme-color" content="#f6f2ea">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("notes-theme");
+        if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="一想集 首页">
+        <span class="brand-mark"><span class="brand-dot"></span>一想集</span>
+        <small>Kong's Notes</small>
+      </a>
+      <nav class="site-nav" data-nav aria-label="主导航">
+        <a class="nav-link is-active" href="index.html" aria-current="page">首页</a>
+        <a class="nav-link" href="archive.html">归档</a>
+        <a class="nav-link" href="about.html">关于</a>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.3 14.2A8.5 8.5 0 1 1 9.8 3.7a7 7 0 0 0 10.5 10.5Z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Est. 2026 · 第 4 篇</p>
+            <h1 class="hero-title">把想清楚的事，<br><span class="accent">慢慢写下来</span>。</h1>
+            <p class="hero-lede">
+              我是 Kong，一名在代码与文字之间来回走动的普通人。这里存放我的技术笔记、
+              读书札记，以及一些没处安放的念头。写作不为流量，只为把混乱的思绪整理成可以重读的形状。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#featured">
+                开始阅读
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="about.html">关于我</a>
+            </div>
+          </div>
+          <aside class="hero-aside">
+            <p class="aside-label">此刻 / Now</p>
+            <ul class="now-list">
+              <li><span class="k">在做</span><span class="v">整理一个折腾了很久的静态站点</span></li>
+              <li><span class="k">在读</span><span class="v">《置身事内：中国政府与经济发展》</span></li>
+              <li><span class="k">在学</span><span class="v">用 CSS 变量搭一套克制的设计系统</span></li>
+              <li><span class="k">时区</span><span class="v">UTC+8 · 更新于 2026 年冬</span></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="featured">
+        <div class="section-head reveal">
+          <h2 class="section-title"><span class="index">01</span>精选文章</h2>
+          <a class="section-link" href="archive.html">
+            全部文章
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+
+        <article class="featured reveal">
+          <div class="featured-cover" aria-hidden="true">
+            <span class="cover-glyph">想</span>
+            <p class="cover-caption">NO. 001 · ESSAY</p>
+          </div>
+          <div class="featured-body">
+            <div class="post-meta">
+              <span>2026.11.20</span>
+              <span class="sep"></span>
+              <span>约 6 分钟</span>
+              <span class="sep"></span>
+              <span class="tag">随笔</span>
+            </div>
+            <h3 class="featured-title">
+              <a href="posts/why-i-blog.html">为什么我重新开始写博客</a>
+            </h3>
+            <p class="featured-excerpt">
+              在短视频和即时通讯占据注意力的时代，重新打开一个纯文本的博客，看起来像是一种倒退。
+              但正因为如此，它才值得。写作是一种慢速思考，而博客是这种思考最朴素的容器。
+            </p>
+            <div class="featured-foot">
+              <span>写作 · 注意力 · 长期主义</span>
+              <span class="read-more">
+                阅读全文
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-head reveal">
+          <h2 class="section-title"><span class="index">02</span>最近更新</h2>
+          <a class="section-link" href="archive.html">
+            按时间浏览
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+
+        <ul class="post-list reveal">
+          <li class="post-item">
+            <a href="posts/css-variables-design-system.html">
+              <span class="post-date">2026.11.12</span>
+              <span>
+                <span class="post-heading">用 CSS 变量打理一套克制的设计系统</span>
+                <span class="post-summary">当页面越来越多，颜色和间距最先失控。这篇笔记记录我如何用一组变量，把整站收敛到十来个决策上。</span>
+              </span>
+              <span class="post-tags"><span class="tag">前端</span><span class="tag">设计</span></span>
+            </a>
+          </li>
+          <li class="post-item">
+            <a href="posts/reading-notes-government.html">
+              <span class="post-date">2026.10.28</span>
+              <span>
+                <span class="post-heading">重读《置身事内》：理解比评判更难</span>
+                <span class="post-summary">一本讲中国经济的书，真正教我的却是如何放下立场，先试着搞懂一件事是怎么运转起来的。</span>
+              </span>
+              <span class="post-tags"><span class="tag">阅读</span></span>
+            </a>
+          </li>
+          <li class="post-item">
+            <a href="posts/weekend-walk.html">
+              <span class="post-date">2026.10.15</span>
+              <span>
+                <span class="post-heading">周末散步与城市观察</span>
+                <span class="post-summary">关掉耳机，沿着河走一小时。城市在缓慢地展示它自己，只有肯走的人才看得见。</span>
+              </span>
+              <span class="post-tags"><span class="tag">生活</span><span class="tag">摄影</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="about-strip reveal">
+        <div>
+          <h2>关于这个小小的<br>文字试验场</h2>
+        </div>
+        <div>
+          <p>
+            毕业几年，做过前端，也写过一点后端。换过几座城市，最后发现最稳定的爱好仍是：
+            把遇到的问题、读过的书、走过的路，写成可以回看的文字。
+          </p>
+          <p>
+            这个站点没有评论，没有广告，也没有推荐算法。你可以从
+            <a href="archive.html" style="color: var(--accent)">归档</a> 里随便挑一篇，
+            或者先读读 <a href="about.html" style="color: var(--accent)">关于</a>。
+          </p>
+        </div>
+      </section>
+
+      <div class="signoff reveal">
+        <div class="seal" aria-hidden="true">记</div>
+        <p>写下来，就存在了。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">一想集 <span>·</span> Kong's Notes</p>
+      <p class="footer-meta">© <span data-year>2026</span> · 用文字对抗遗忘</p>
+      <div class="footer-links">
+        <a href="archive.html">归档</a>
+        <a href="about.html">关于</a>
+        <a href="https://github.com/kongyixaing/kongyixiang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6"></path>
+    </svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
