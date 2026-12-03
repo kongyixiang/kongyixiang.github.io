@@ -136,3 +136,85 @@ h2 {
 nav ul.inline li a {
   display: block;
 }
+
+      /* 1. 基础轮播样式（已调大字号和高度） */
+.css-marquee {
+  position: relative;
+  height: 60px; /* 高度加大，避免大字体被裁切 */
+  overflow: hidden;
+  text-align: center;
+  margin-bottom: 15px;
+}
+.css-quote {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 12px; /* 调整垂直位置让文字居中 */
+  opacity: 0;
+  font-size: 20px; /* 🔴 字体调大，接近“标签列表”的大小 */
+  font-weight: 500; /* 稍微加粗一点点更清晰 */
+  animation: quoteFade 12s infinite;
+}
+.css-quote:nth-child(1) { animation-delay: 0s; }
+.css-quote:nth-child(2) { animation-delay: 4s; }
+.css-quote:nth-child(3) { animation-delay: 8s; }
+
+@keyframes quoteFade {
+  0% { opacity: 0; transform: translateY(10px); }
+  5% { opacity: 1; transform: translateY(0); }
+  28% { opacity: 1; transform: translateY(0); }
+  33% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 0; }
+}
+
+/* 2. 隐藏 RSS 图标 */
+a[href*="atom.xml"], a[href*="rss"], a[href*="feed"], .rss-icon { 
+    display: none !important; 
+}
+
+/* 3. Gridea 版权样式（字号调大到 15px） */
+.gridea-copyright {
+    text-align: center;
+    font-size: 15px; /* 🔴 版权信息也放大一点 */
+    color: #888;
+    margin-top: 5px; 
+    line-height: 1.5;
+}
+.gridea-copyright a { color: #888; text-decoration: none; }
+.gridea-copyright a:hover { color: #c98a00; }
+
+/* ========================================================= */
+/* 4. 底层强制覆盖（防止被主题强制缩小） */
+/* ========================================================= */
+
+/* 把整个底部区域的文字大小设为 0（干掉竖线残留） */
+#footer, .footer, #footer-info, .footer-info {
+    font-size: 0 !important; 
+    border: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+/* 🔴 强制恢复我们想要的大字体 */
+#footer .css-quote, .footer .css-quote {
+    font-size: 20px !important; 
+}
+#footer .gridea-copyright, .footer .gridea-copyright,
+#footer .gridea-copyright *, .footer .gridea-copyright * {
+    font-size: 15px !important; 
+}
+
+/* 强行抹除所有可能的边框和伪元素 */
+#footer-info *, .footer-info * {
+    border-left: none !important;
+    border-right: none !important;
+}
+#footer-info::before, #footer-info::after,
+.footer-info::before, .footer-info::after,
+#footer-info *::before, #footer-info *::after {
+    display: none !important;
+    content: none !important;
+}
+    
